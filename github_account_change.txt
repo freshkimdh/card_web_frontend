@@ -1,0 +1,168 @@
+GitHub 계정 변경 및 푸시 가이드
+
+현재 계정: Daehwan (aiart3536@gmail.com)
+
+=====================================
+방법 1: Git 설정 변경 (전역)
+=====================================
+
+# 1. 새 계정으로 이름과 이메일 변경
+git config --global user.name "새사용자이름"
+git config --global user.email "새이메일@example.com"
+
+# 2. 확인
+git config --global user.name
+git config --global user.email
+
+# 3. Windows 자격 증명 삭제 (중요!)
+# - Windows 검색에서 "자격 증명 관리자" 실행
+# - Windows 자격 증명 → "git:https://github.com" 찾아서 삭제
+# 또는 명령어로:
+cmdkey /list
+cmdkey /delete:git:https://github.com
+
+
+=====================================
+방법 2: 특정 프로젝트만 다른 계정 사용
+=====================================
+
+# 프로젝트 폴더에서 (--global 없이)
+cd card_web_frontend
+git config user.name "새사용자이름"
+git config user.email "새이메일@example.com"
+
+# 확인
+git config user.name
+git config user.email
+
+
+=====================================
+방법 3: GitHub CLI 사용 (가장 쉬움)
+=====================================
+
+# 1. GitHub CLI 설치 (WSL)
+curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null
+sudo apt update
+sudo apt install gh
+
+# 2. 기존 로그인 로그아웃
+gh auth logout
+
+# 3. 새 계정으로 로그인
+gh auth login
+# - GitHub.com 선택
+# - HTTPS 선택
+# - 로그인 방식 선택 (브라우저 권장)
+# - 브라우저에서 새 계정으로 로그인
+
+# 4. 확인
+gh auth status
+
+
+=====================================
+완전한 푸시 과정 (새 계정으로)
+=====================================
+
+# 1. Git 설정 변경
+git config --global user.name "새사용자이름"
+git config --global user.email "새이메일@example.com"
+
+# 2. Windows 자격 증명 삭제
+# 자격 증명 관리자에서 github.com 관련 항목 삭제
+
+# 3. 프로젝트 초기화 (아직 안했다면)
+cd /mnt/c/Users/Daehwan/Documents/4_web/card_web_frontend
+git init
+git add .
+git commit -m "Initial commit"
+
+# 4. GitHub에서 새 저장소 생성
+# - 새 계정으로 github.com 접속
+# - New Repository 클릭
+# - 저장소 이름: card_web_frontend
+# - Public/Private 선택
+# - Create repository
+
+# 5. 원격 저장소 연결 및 푸시
+git remote add origin https://github.com/새사용자이름/card_web_frontend.git
+git branch -M main
+git push -u origin main
+
+# 첫 푸시 시 로그인 창이 뜨면 새 계정으로 로그인!
+
+
+=====================================
+Personal Access Token 사용 (권장)
+=====================================
+
+# GitHub에서:
+1. Settings → Developer settings → Personal access tokens → Tokens (classic)
+2. Generate new token (classic)
+3. 권한 선택: repo (전체)
+4. 토큰 복사 (한 번만 보임!)
+
+# 푸시 시:
+git push -u origin main
+# Username: 새사용자이름
+# Password: (복사한 토큰 붙여넣기)
+
+
+=====================================
+SSH 키 사용 (고급)
+=====================================
+
+# 1. SSH 키 생성
+ssh-keygen -t ed25519 -C "새이메일@example.com"
+# Enter 3번 (기본 경로, 비밀번호 없음)
+
+# 2. 공개키 복사
+cat ~/.ssh/id_ed25519.pub
+
+# 3. GitHub에 등록
+# - Settings → SSH and GPG keys → New SSH key
+# - 복사한 키 붙여넣기
+
+# 4. 원격 저장소를 SSH로 변경
+git remote set-url origin git@github.com:새사용자이름/card_web_frontend.git
+
+# 5. 푸시
+git push -u origin main
+
+
+=====================================
+빠른 실행 (WSL 터미널)
+=====================================
+
+# 1단계: Git 설정 변경
+git config --global user.name "새사용자이름"
+git config --global user.email "새이메일@example.com"
+
+# 2단계: Windows에서 자격 증명 삭제
+# Win키 → "자격 증명 관리자" → github.com 삭제
+
+# 3단계: 프로젝트 푸시
+cd /mnt/c/Users/Daehwan/Documents/4_web/card_web_frontend
+git init
+git add .
+git commit -m "Initial commit"
+git remote add origin https://github.com/새사용자이름/card_web_frontend.git
+git push -u origin main
+
+# 로그인 창이 뜨면 새 계정으로 로그인!
+
+
+=====================================
+문제 해결
+=====================================
+
+# 이미 git이 초기화되어 있다면:
+git remote -v  # 현재 원격 저장소 확인
+git remote remove origin  # 기존 원격 저장소 제거
+git remote add origin https://github.com/새사용자이름/card_web_frontend.git
+
+# 자격 증명 문제가 계속되면:
+git config --global credential.helper wincred
+# 또는
+git config --global --unset credential.helper
+

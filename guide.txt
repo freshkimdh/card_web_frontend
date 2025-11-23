@@ -1,0 +1,56 @@
+WSL 환경에서 Vue.js 설치 및 실행 가이드
+
+=== 1단계: Node.js 설치 (nvm 사용 - 권장) ===
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+nvm install --lts
+nvm use --lts
+
+=== 또는: apt로 Node.js 설치 ===
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+sudo apt install -y nodejs
+
+=== 2단계: 설치 확인 ===
+node --version
+npm --version
+
+=== 3단계: Vue.js 프로젝트 생성 ===
+npm create vue@latest card_web_frontend
+cd card_web_frontend
+npm install
+
+=== 4단계: 개발 서버 실행 ===
+cd card_web_frontend
+npm run dev
+
+=== 5단계: 브라우저 접속 ===
+http://localhost:5173
+
+=== VSCode 확장 프로그램 설치 (필수!) ===
+1. VSCode 좌측 확장 아이콘 클릭 (Ctrl+Shift+X)
+2. "Vue - Official" 검색 (또는 "Volar")
+3. "Vue - Official" (by Vue) 설치
+4. VSCode 재시작
+
+** 중요: Vetur가 설치되어 있다면 비활성화하세요! **
+   - Volar (Vue - Official)와 Vetur는 충돌합니다
+   - Vetur 비활성화 후 Volar만 사용
+
+=== 추가 권장 확장 프로그램 ===
+- ESLint (코드 품질 검사)
+- Prettier (코드 포맷팅)
+- Auto Rename Tag (태그 자동 이름 변경)
+
+=== 프로젝트 구조 ===
+card_web_frontend/
+  ├── src/
+  │   ├── App.vue (메인 앱)
+  │   ├── components/
+  │   │   ├── NavigationBar.vue (상단 네비게이션)
+  │   │   ├── HeroSection.vue (히어로 섹션)
+  │   │   ├── FeaturesSection.vue (4개 특징 아이콘)
+  │   │   └── InfoCardsSection.vue (정보 카드 갤러리)
+  │   └── assets/
+  │       └── main.css (글로벌 스타일)
+  └── package.json

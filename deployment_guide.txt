@@ -1,0 +1,157 @@
+Vue.js 웹사이트 실제 배포 가이드
+
+=== 배포 과정 요약 ===
+1. Vue 프로젝트 빌드 (정적 파일 생성)
+2. 호스팅 서비스 선택 및 배포
+3. 도메인 구입
+4. 도메인 연결
+
+=====================================
+1단계: Vue 프로젝트 빌드
+=====================================
+
+WSL 터미널에서:
+cd /mnt/c/Users/Daehwan/Documents/4_web/card_web_frontend
+npm run build
+
+→ dist 폴더가 생성됩니다 (배포할 정적 파일들)
+
+
+=====================================
+2단계: 호스팅 서비스 선택 (추천 순서)
+=====================================
+
+🌟 A. Vercel (가장 추천 - 무료, 간편)
+   - 장점: 무료, 자동 배포, 빠름, 도메인 자동 설정
+   - 단계:
+     1. https://vercel.com 회원가입
+     2. GitHub에 프로젝트 업로드
+     3. Vercel에서 Import Project
+     4. 자동 배포 완료!
+   - 무료 도메인: your-project.vercel.app
+
+🌟 B. Netlify (무료, 간편)
+   - 장점: 무료, 드래그앤드롭 배포 가능
+   - 단계:
+     1. https://netlify.com 회원가입
+     2. 'dist' 폴더를 드래그앤드롭
+     3. 배포 완료!
+   - 무료 도메인: your-project.netlify.app
+
+🌟 C. GitHub Pages (무료)
+   - 장점: GitHub 계정만 있으면 됨
+   - 무료 도메인: username.github.io/project
+
+🌟 D. Cloudflare Pages (무료)
+   - 장점: 빠른 CDN, 무료
+   - https://pages.cloudflare.com
+
+🌟 E. AWS S3 + CloudFront (유료, 전문가용)
+   - 장점: 확장성, 안정성
+   - 비용: 소규모는 거의 무료 수준
+
+
+=====================================
+3단계: 도메인 구입
+=====================================
+
+도메인 구입처 (한국):
+- 가비아 (gabia.com)
+- 호스팅케이알 (hosting.kr)
+- 카페24
+- 후이즈 (whois.co.kr)
+
+해외:
+- Namecheap (namecheap.com) - 저렴
+- GoDaddy
+- Google Domains (domains.google)
+- Cloudflare (cloudflare.com) - 저렴
+
+가격: 연간 1~2만원 (.com, .kr 등)
+
+
+=====================================
+4단계: 도메인 연결
+=====================================
+
+예시: Vercel + 가비아 도메인
+
+1. Vercel에서:
+   - 프로젝트 → Settings → Domains
+   - 구매한 도메인 입력 (예: mysite.com)
+   - DNS 설정 정보 확인
+
+2. 가비아에서:
+   - My가비아 → 도메인 관리
+   - DNS 정보 → DNS 설정
+   - A 레코드 또는 CNAME 추가:
+     * Type: CNAME
+     * Host: @
+     * Value: cname.vercel-dns.com
+   
+3. 1~24시간 후 도메인 연결 완료!
+
+
+=====================================
+추천 배포 방법 (초보자용)
+=====================================
+
+🎯 가장 쉬운 방법: Vercel + GitHub
+
+1. GitHub 저장소 생성:
+   git init
+   git add .
+   git commit -m "Initial commit"
+   git remote add origin https://github.com/username/card_web_frontend.git
+   git push -u origin main
+
+2. Vercel 배포:
+   - vercel.com 접속
+   - GitHub로 로그인
+   - "Import Project" 클릭
+   - card_web_frontend 선택
+   - Deploy 클릭
+   - 완료! (자동으로 URL 생성됨)
+
+3. 도메인 연결:
+   - 도메인 구입 (가비아 등)
+   - Vercel에서 도메인 추가
+   - DNS 설정
+   - 완료!
+
+
+=====================================
+무료로 먼저 테스트하기
+=====================================
+
+도메인 구입 전에 무료 URL로 먼저 테스트:
+
+1. Vercel 배포 → your-project.vercel.app
+2. 정상 작동 확인
+3. 마음에 들면 도메인 구입 후 연결
+
+
+=====================================
+비용 예상
+=====================================
+
+- 도메인: 연간 1~2만원
+- 호스팅 (Vercel/Netlify): 무료
+- SSL 인증서: 무료 (자동 제공)
+
+총 비용: 연간 1~2만원!
+
+
+=====================================
+빠른 시작 명령어 (Vercel CLI 사용)
+=====================================
+
+# Vercel CLI 설치
+npm install -g vercel
+
+# 프로젝트 폴더에서 배포
+cd card_web_frontend
+vercel
+
+# 첫 배포 시 몇 가지 질문에 답하면 끝!
+
