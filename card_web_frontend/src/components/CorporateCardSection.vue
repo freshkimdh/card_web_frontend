@@ -71,6 +71,12 @@
   background-color: #ffffff;
 }
 
+@media (max-width: 768px) {
+  .corporate-section {
+    padding: 2.5rem 1.5rem;
+  }
+}
+
 .corporate-container {
   max-width: 1200px;
   margin: 0 auto;

@@ -66,6 +66,12 @@ const toggleFAQ = (index) => {
   background-color: #f8f9fa;
 }
 
+@media (max-width: 768px) {
+  .faq-section {
+    padding: 2.5rem 1.5rem;
+  }
+}
+
 .faq-container {
   max-width: 900px;
   margin: 0 auto;

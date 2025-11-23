@@ -2,7 +2,6 @@
 import NavigationBar from './components/NavigationBar.vue'
 import HeroSection from './components/HeroSection.vue'
 import IntroSection from './components/IntroSection.vue'
-import FeaturesSection from './components/FeaturesSection.vue'
 import ProcessSection from './components/ProcessSection.vue'
 import CorporateCardSection from './components/CorporateCardSection.vue'
 import InfoCardsSection from './components/InfoCardsSection.vue'
@@ -15,7 +14,6 @@ import FooterSection from './components/FooterSection.vue'
     <NavigationBar />
     <HeroSection />
     <IntroSection />
-    <FeaturesSection />
     <ProcessSection />
     <CorporateCardSection />
     <InfoCardsSection />

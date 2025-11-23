@@ -30,6 +30,12 @@
   text-align: center;
 }
 
+@media (max-width: 768px) {
+  .intro-section {
+    padding: 2.5rem 1.5rem;
+  }
+}
+
 .intro-container {
   max-width: 900px;
   margin: 0 auto;

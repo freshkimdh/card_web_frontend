@@ -64,6 +64,12 @@
   background-color: #ffffff;
 }
 
+@media (max-width: 768px) {
+  .features {
+    padding: 2rem 1.5rem;
+  }
+}
+
 .features-container {
   max-width: 1200px;
   margin: 0 auto;
@@ -76,6 +82,12 @@
   text-align: center;
   padding: 2rem 1rem;
   transition: transform 0.3s;
+}
+
+@media (max-width: 768px) {
+  .feature-card {
+    padding: 0.8rem 0.4rem;
+  }
 }
 
 .feature-card:hover {
@@ -92,6 +104,14 @@
   align-items: center;
   justify-content: center;
   transition: all 0.3s;
+}
+
+@media (max-width: 768px) {
+  .feature-icon-wrapper {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 0.7rem;
+  }
 }
 
 .feature-icon-wrapper:hover {
@@ -116,11 +136,25 @@
   color: white;
 }
 
+@media (max-width: 768px) {
+  .feature-svg {
+    width: 26px;
+    height: 26px;
+  }
+}
+
 .feature-title {
   font-size: 1.4rem;
   font-weight: bold;
   color: #2c5f6f;
   margin-bottom: 1rem;
+}
+
+@media (max-width: 768px) {
+  .feature-title {
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+  }
 }
 
 .feature-description {
@@ -129,15 +163,24 @@
   line-height: 1.6;
 }
 
+@media (max-width: 768px) {
+  .feature-description {
+    font-size: 0.8rem;
+    line-height: 1.3;
+  }
+}
+
 @media (max-width: 1024px) {
   .features-container {
     grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
   }
 }
 
 @media (max-width: 640px) {
   .features-container {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
   }
 }
 </style>

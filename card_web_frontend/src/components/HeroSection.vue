@@ -61,6 +61,13 @@
   align-items: center;
 }
 
+@media (max-width: 768px) {
+  .hero {
+    padding: 2.5rem 1.5rem;
+    min-height: auto;
+  }
+}
+
 .hero-container {
   max-width: 1200px;
   margin: 0 auto;

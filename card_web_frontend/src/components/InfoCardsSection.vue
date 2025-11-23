@@ -44,6 +44,12 @@
   background-color: #f8f9fa;
 }
 
+@media (max-width: 768px) {
+  .info-cards {
+    padding: 2.5rem 1.5rem;
+  }
+}
+
 .info-container {
   max-width: 1200px;
   margin: 0 auto;
